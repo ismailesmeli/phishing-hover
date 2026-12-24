@@ -1,0 +1,11 @@
+pandas
+scikit-learn
+lightgbm
+joblib
+fastapi
+uvicorn
+tldextract
+requests
+certifi
+matplotlib
+httpx

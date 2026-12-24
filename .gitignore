@@ -1,0 +1,22 @@
+# Python sanal ortamı ve geçici dosyalar
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Büyük CSV veri setleri, yerel veritabanı ve geçici model dosyaları
+data/*.csv
+data/*.json
+data/*.txt
+data/*.db
+data/*.db-*
+*.pkl
+*.joblib
+
+# Eğitilmiş hafif nihai LightGBM modeli (1.16 MB) arkadaşının anında kullanabilmesi için repoda tutulur
+!ml/best_model.joblib
+
+# Kişisel ayarlar ve sistem dosyaları
+.env
+.DS_Store
+.vscode/

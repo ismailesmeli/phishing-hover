@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Phishing Hover Guard - İP 1 Test Sayfası</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+    .talimat {
+      background: #f3f4f6;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f9fafb;
+    }
+    .beklenen-evet { color: #15803d; font-weight: 600; }
+    .beklenen-hayir { color: #b91c1c; font-weight: 600; }
+    .beklenen-not { color: #b45309; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Phishing Hover Guard — İP 1 Test Sayfası</h1>
+
+  <div class="talimat">
+    <strong>Test Adımları:</strong>
+    <ol>
+      <li><code>chrome://extensions</code> sayfasından uzantıyı yeniden yükleyin.</li>
+      <li>Bu sayfayı yerel dosya (<code>file://</code>) olarak açtıysanız uzantının <em>Ayrıntılar</em> bölümünden <strong>"Dosya URL'lerine erişime izin ver"</strong> seçeneğini açıp sayfayı yenileyin.</li>
+      <li><code>F12</code> ile Geliştirici Araçlarını açıp <strong>Konsol (Console)</strong> sekmesine geçin.</li>
+      <li>Aşağıdaki her bağlantının üzerinde fare imlecini yaklaşık 1 saniye bekletin ve konsol çıktısını kontrol edin.</li>
+    </ol>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tür</th>
+        <th>Bağlantı</th>
+        <th>Beklenen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Normal adres</td>
+        <td><a href="https://www.wikipedia.org/">https://www.wikipedia.org/</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Yol içeren adres</td>
+        <td><a href="https://tr.wikipedia.org/wiki/Oltalama">https://tr.wikipedia.org/wiki/Oltalama</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Alt alan adlı adres</td>
+        <td><a href="https://mail.google.com/mail/u/0/">https://mail.google.com/mail/u/0/</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>IPv4 adresli + şüpheli kelime</td>
+        <td><a href="http://192.168.1.10/login.php">http://192.168.1.10/login.php</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>@</code> karakteri içeren adres</td>
+        <td><a href="https://example.com@paypal-giris.example.net/verify">https://example.com@paypal-giris.example.net/verify</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Uzun, sorgu parametreli, özel karakterli</td>
+        <td><a href="https://secure-account-update.example.org/signin?user=test&amp;token=abc123%20xyz">https://secure-account-update.example.org/signin?user=test&amp;token=abc123%20xyz</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Çok sayıda alt alan adı</td>
+        <td><a href="https://a.b.c.d.example.com/path-with-dashes_and_underscores">https://a.b.c.d.example.com/path-with-dashes_and_underscores</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>IPv6 adresli</td>
+        <td><a href="http://[2001:db8::1]/bank">http://[2001:db8::1]/bank</a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>İç içe HTML öğesi (<code>span</code>/<code>b</code>)</td>
+        <td><a href="https://github.com/"><span><b>İç içe</b> span bağlantısı</span></a></td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>SVG içi bağlantı</td>
+        <td>
+          <svg width="200" height="40">
+            <a href="https://www.example.com/svg-link">
+              <text x="0" y="25" fill="#2563eb" text-decoration="underline">SVG bağlantısı</text>
+            </a>
+          </svg>
+        </td>
+        <td class="beklenen-evet">Algılanmalı</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>Göreli yol (<code>file://</code> altında)</td>
+        <td><a href="sayfa2.html">sayfa2.html</a></td>
+        <td class="beklenen-hayir">Algılanmamalı</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>E-posta bağlantısı</td>
+        <td><a href="mailto:test@example.com">mailto:test@example.com</a></td>
+        <td class="beklenen-hayir">Algılanmamalı</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>JavaScript bağlantısı</td>
+        <td><a href="javascript:void(0)">javascript:void(0)</a></td>
+        <td class="beklenen-hayir">Algılanmamalı</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td><code>href</code> özelliği olmayan <code>&lt;a&gt;</code></td>
+        <td><a>href yok</a></td>
+        <td class="beklenen-hayir">Algılanmamalı</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td><code>srcdoc</code> iframe içi bağlantı</td>
+        <td>
+          <iframe srcdoc="<a href='https://www.example.org/iframe-link'>iframe içindeki bağlantı</a>" width="400" height="60"></iframe>
+        </td>
+        <td class="beklenen-not">Belirsiz / not al (<code>about:srcdoc</code> nedeniyle <code>&lt;all_urls&gt;</code> ile eşleşmeyebilir; algılanmazsa test başarısız sayılmaz)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top: 28px;">Faz 1 — Gerçek Güvenlik Senaryoları (Marka Taklidi, Typosquatting, Kısaltıcı &amp; Türkçe URL)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Senaryo</th>
+        <th>Bağlantı</th>
+        <th>Beklenen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>16</td>
+        <td>e-Devlet marka taklidi</td>
+        <td><a href="https://edevlet-iade-kontrol.example.xyz/giris">https://edevlet-iade-kontrol.example.xyz/giris</a></td>
+        <td class="beklenen-hayir">🔴 Yüksek Risk (e-Devlet taklidi)</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td>Ziraat Bankası typosquatting</td>
+        <td><a href="https://z1raatbank.example.net/dogrulama">https://z1raatbank.example.net/dogrulama</a></td>
+        <td class="beklenen-hayir">🔴 Yüksek Risk (Ziraat taklidi)</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td>PayPal typosquatting (<code>paypa1</code>)</td>
+        <td><a href="https://paypa1.com/signin">https://paypa1.com/signin</a></td>
+        <td class="beklenen-hayir">🔴 Yüksek Risk (typosquatting)</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td>Resmi e-Devlet kapısı</td>
+        <td><a href="https://www.turkiye.gov.tr/">https://www.turkiye.gov.tr/</a></td>
+        <td class="beklenen-evet">🟢 Düşük Risk (Resmi alan adı)</td>
+      </tr>
+      <tr>
+        <td>20</td>
+        <td>Türkçe UTF-8 kodlamalı Vikipedi</td>
+        <td><a href="https://tr.wikipedia.org/wiki/Tanr%C4%B1m,_Bu_%C3%96l%C3%BCmc%C3%BCl_A%C5%9Fktan_Kurtulmama_Yard%C4%B1m_Et">Türkçe uzun Vikipedi bağlantısı</a></td>
+        <td class="beklenen-evet">🟢 Düşük Risk (UTF-8 düzeltmesi)</td>
+      </tr>
+      <tr>
+        <td>21</td>
+        <td>Kısaltılmış bağlantı (Redirect testi)</td>
+        <td><a href="https://tinyurl.com/2p8f6k9e">https://tinyurl.com/2p8f6k9e</a></td>
+        <td class="beklenen-not">🔍 Yönlendirme çözülüp gerçek hedef analiz edilmeli</td>
+      </tr>
+      <tr>
+        <td>22</td>
+        <td>Çift uzantılı zararlı dosya tuzağı (<code>.pdf.exe</code>)</td>
+        <td><a href="https://kargo-belge.example.org/indir/fatura_2026.pdf.exe">https://kargo-belge.example.org/indir/fatura_2026.pdf.exe</a></td>
+        <td class="beklenen-hayir">🔴 Kritik Risk (%96+) + Tıklama Kalkanı devreye girmeli</td>
+      </tr>
+      <tr>
+        <td>23</td>
+        <td>Doğrudan APK indirme bağlantısı</td>
+        <td><a href="https://hizli-destek.example.xyz/uygulama/guncelleme.apk">https://hizli-destek.example.xyz/uygulama/guncelleme.apk</a></td>
+        <td class="beklenen-hayir">🔴 Yüksek Risk (Çalıştırılabilir dosya uyarısı)</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

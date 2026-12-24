@@ -1,0 +1,193 @@
+#phg-hover-rozet {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  max-width: 340px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid transparent;
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  white-space: nowrap;
+}
+
+#phg-hover-rozet.phg-kart {
+  border-radius: 12px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+
+#phg-hover-rozet.phg-gorunur {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#phg-hover-rozet .phg-baslik {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+#phg-hover-rozet .phg-gerekceler {
+  margin: 2px 0 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+#phg-hover-rozet .phg-gerekceler li {
+  margin: 1px 0;
+}
+
+#phg-hover-rozet .phg-alt-not {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+#phg-hover-rozet.phg-yukleniyor {
+  background: #f8fafc;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+#phg-hover-rozet.phg-green {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #10b981;
+}
+
+#phg-hover-rozet.phg-yellow {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+#phg-hover-rozet.phg-red {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #ef4444;
+}
+
+#phg-hover-rozet.phg-hata {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #94a3b8;
+}
+
+/* Tıklama Kalkanı & Sağ Tık Derin Tarama Modalı */
+#phg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#phg-modal-overlay .phg-modal-box {
+  width: 100%;
+  max-width: 460px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 2px solid #334155;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#phg-modal-overlay .phg-modal-danger { border-color: #ef4444; }
+#phg-modal-overlay .phg-modal-warn { border-color: #f59e0b; }
+#phg-modal-overlay .phg-modal-safe { border-color: #10b981; }
+
+#phg-modal-overlay .phg-modal-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+#phg-modal-overlay .phg-modal-desc {
+  margin: 0 0 10px 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+#phg-modal-overlay .phg-modal-url {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: #e2e8f0;
+  word-break: break-all;
+  white-space: pre-wrap;
+  margin-bottom: 10px;
+}
+
+#phg-modal-overlay .phg-modal-reasons {
+  margin: 0 0 14px 0;
+  padding-left: 18px;
+  color: #fca5a5;
+  font-size: 12.5px;
+}
+
+#phg-modal-overlay .phg-modal-safe .phg-modal-reasons { color: #6ee7b7; }
+#phg-modal-overlay .phg-modal-warn .phg-modal-reasons { color: #fcd34d; }
+
+#phg-modal-overlay .phg-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#phg-modal-overlay .phg-btn-safe {
+  background: #10b981;
+  color: #052e16;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#phg-modal-overlay .phg-btn-proceed {
+  background: transparent;
+  color: #fca5a5;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#phg-modal-overlay .phg-btn-safe:hover,
+#phg-modal-overlay .phg-btn-proceed:hover {
+  opacity: 0.9;
+}
